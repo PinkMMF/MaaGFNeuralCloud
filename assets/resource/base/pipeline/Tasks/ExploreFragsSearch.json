@@ -2,6 +2,7 @@
     "ExploreFragsSearch": {
         "doc": "碎片搜索",
         "next": [
+            "ExploreFragsSearchOverflow",
             "ExploreFragsSearchGo",
             "[JumpBack]exploreResourcesLeftGo"
         ]
@@ -144,6 +145,7 @@
         },
         "post_wait_freezes": 500,
         "next": [
+            "ExploreFragsSearchOverflow",
             "ExploreFragsSearchBattleGo",
             "ExploreFragsSearchKeysNo"
         ]
@@ -169,6 +171,7 @@
         },
         "post_wait_freezes": 500,
         "next": [
+            "[JumpBack]ExploreFragsSearchOverflowAfterPrepare",
             "[JumpBack]battleResource",
             "ExploreFragsSearchNextSwipeUpward"
         ]
@@ -244,5 +247,63 @@
         "next": [
             "backOne"
         ]
+    },
+    "ExploreFragsSearchOverflow": {
+        "doc": "心智碎片溢出时确认，继续当前人形的自动战斗",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            132,
+                            323,
+                            1008,
+                            79
+                        ],
+                        "expected": [
+                            "心智碎.*溢出|溢出.*碎.*搜索"
+                        ]
+                    },
+                    {
+                        "recognition": "OCR",
+                        "roi": [
+                            847,
+                            485,
+                            220,
+                            67
+                        ],
+                        "expected": [
+                            "确认"
+                        ]
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "ExploreFragsSearchBattleGo",
+            "ExploreFragsSearchKeysNo"
+        ]
+    },
+    "ExploreFragsSearchOverflowAfterPrepare": {
+        "doc": "准备作战后出现同一提示时，确认后继续原流程",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "ExploreFragsSearchOverflow"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500
     }
 }
